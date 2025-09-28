@@ -1,0 +1,22 @@
+seed: 42
+
+dataset:
+  root: data
+  # Optional: session order for test submission (edit to match your local data)
+  # sessions_test: [t15.2023.08.13, t15.2023.08.18, t15.2023.08.20]
+  # If unset, provide a file list to control order explicitly.
+  test_files: []   # e.g., [data/t15.2023.08.13/data_test.hdf5, ...]
+
+text:
+  vocab: "abcdefghijklmnopqrstuvwxyz '"
+  lowercase: true
+  remove_punct: true
+
+metric:
+  name: wer
+
+submission:
+  id_column: id
+  text_column: text
+  output_path: submissions/submission.csv
+

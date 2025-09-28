@@ -1,0 +1,14 @@
+# data and models
+data/
+models/
+submissions/*.zip
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+

@@ -1,0 +1,32 @@
+seed: 42
+
+data:
+  train_file: data/train.csv   # or .parquet
+  test_file: data/test.csv     # or .parquet
+  id_column: id                # submission ID column
+  target_column: target        # training target column
+
+cv:
+  n_splits: 5
+  shuffle: true
+  stratify: auto               # auto|true|false
+
+task:
+  type: auto                   # auto|classification|regression
+
+model:
+  # minimal, dependable baselines
+  classification: logistic     # logistic|linear_svc
+  regression: ridge            # ridge|lasso
+
+training:
+  max_iter: 2000               # for linear models
+
+submission:
+  prediction_column: target    # column name required by Kaggle
+  output_path: submissions/submission.csv
+
+artifacts:
+  dir: models
+  oof_file: models/oof.csv
+  folds_file: models/folds.csv
