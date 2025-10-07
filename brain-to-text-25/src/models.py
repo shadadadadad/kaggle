@@ -38,3 +38,36 @@ def build_model(cfg: ModelConfig) -> Pipeline:
 def is_classification(task: str) -> bool:
     return task == "classification"
 
+
+# --- CTC Model for Brain-to-Text ---
+import torch
+import torch.nn as nn
+
+class CTCModel(nn.Module):
+    """A simple RNN-based model for CTC loss."""
+
+    def __init__(self, input_size, hidden_size, num_layers, vocab_size):
+        super().__init__()
+        self.rnn = nn.GRU(
+            input_size,
+            hidden_size,
+            num_layers,
+            batch_first=True,
+            bidirectional=True,
+        )
+        self.fc = nn.Linear(hidden_size * 2, vocab_size)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        Args:
+            x (torch.Tensor): Input signals (batch, seq_len, features)
+
+        Returns:
+            torch.Tensor: Log probabilities for CTC loss (seq_len, batch, vocab_size)
+        """
+        self.rnn.flatten_parameters()
+        x, _ = self.rnn(x)
+        x = self.fc(x)
+        # The CTCLoss from PyTorch expects log_probs, and input of shape (T, N, C)
+        # T: sequence length, N: batch size, C: number of classes (including blank)
+        return nn.functional.log_softmax(x, dim=2).permute(1, 0, 2)
